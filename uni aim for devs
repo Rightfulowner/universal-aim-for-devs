@@ -1,0 +1,12 @@
+function DealDamage(attacker, target, baseDamage):
+    if target.Team == attacker.Team:
+        return  // no friendly fire, or handle separately
+
+    if target.IsAlive == false:
+        return  // ignore dead targets
+
+    target.Health -= baseDamage
+    if target.Health <= 0:
+        target.Health = 0
+        target.IsAlive = false
+        OnCharacterDied(target, attacker)
